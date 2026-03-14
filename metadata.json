@@ -1,0 +1,7 @@
+{
+  "name": "MINERAO - Mineral Surfaces",
+  "description": "Premium microcement and mineral surface systems for architecture and design. High-end, minimal aesthetic inspired by Cemher.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
