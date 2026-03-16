@@ -1,12 +1,13 @@
 
 export type Page = 'home' | 'microcement' | 'finishes' | 'products' | 'inspiration' | 'pro' | 'buy' | 'contact';
+export type Language = 'en' | 'fr';
 
 export interface NavItem {
-  label: string;
+  label: { en: string; fr: string };
   id: Page;
   subItems?: {
-    title: string;
-    items: { label: string; href: string }[];
+    title: { en: string; fr: string };
+    items: { label: { en: string; fr: string }; href: string }[];
   }[];
 }
 

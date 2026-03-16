@@ -1,12 +1,17 @@
 
 import React, { useEffect, useState } from 'react';
+// Added Language import
+import { Language } from '../types';
 
 interface SearchOverlayProps {
   onClose: () => void;
+  lang: Language; // Added lang to SearchOverlayProps
 }
 
-const SearchOverlay: React.FC<SearchOverlayProps> = ({ onClose }) => {
+// Updated destructuring to include lang
+const SearchOverlay: React.FC<SearchOverlayProps> = ({ onClose, lang }) => {
   const [query, setQuery] = useState('');
+  const isFr = lang === 'fr';
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
@@ -26,11 +31,13 @@ const SearchOverlay: React.FC<SearchOverlayProps> = ({ onClose }) => {
       </button>
 
       <div className="w-full max-w-4xl">
-        <p className="text-[10px] tracking-[0.5em] uppercase text-stone-400 text-center mb-8">Type to search</p>
+        <p className="text-[10px] tracking-[0.5em] uppercase text-stone-400 text-center mb-8">
+          {isFr ? 'Tapez pour rechercher' : 'Type to search'}
+        </p>
         <input 
           autoFocus
           type="text" 
-          placeholder="Microcement systems, finishes, colors..."
+          placeholder={isFr ? "Systèmes micro-béton, finitions, couleurs..." : "Microcement systems, finishes, colors..."}
           className="w-full bg-transparent border-b-2 border-stone-100 py-6 text-3xl md:text-5xl font-light text-stone-900 placeholder:text-stone-200 outline-none focus:border-stone-900 transition-all text-center"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -39,14 +46,18 @@ const SearchOverlay: React.FC<SearchOverlayProps> = ({ onClose }) => {
         {query && (
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 animate-fadeIn">
             <div>
-              <h4 className="text-[10px] tracking-widest uppercase font-bold text-stone-400 mb-6 pb-2 border-b border-stone-100">Suggested Systems</h4>
+              <h4 className="text-[10px] tracking-widest uppercase font-bold text-stone-400 mb-6 pb-2 border-b border-stone-100">
+                {isFr ? 'Systèmes Suggérés' : 'Suggested Systems'}
+              </h4>
               <ul className="space-y-4">
                 <li className="flex justify-between hover:text-stone-900 cursor-pointer"><span>MINERAL Base</span> <span className="text-[10px] uppercase text-stone-300">System</span></li>
                 <li className="flex justify-between hover:text-stone-900 cursor-pointer"><span>ROCK High Traffic</span> <span className="text-[10px] uppercase text-stone-300">System</span></li>
               </ul>
             </div>
             <div>
-              <h4 className="text-[10px] tracking-widest uppercase font-bold text-stone-400 mb-6 pb-2 border-b border-stone-100">Colors & Finishes</h4>
+              <h4 className="text-[10px] tracking-widest uppercase font-bold text-stone-400 mb-6 pb-2 border-b border-stone-100">
+                {isFr ? 'Couleurs & Finitions' : 'Colors & Finishes'}
+              </h4>
               <ul className="space-y-4">
                 <li className="flex justify-between hover:text-stone-900 cursor-pointer"><span>Arctic Gray</span> <span className="text-[10px] uppercase text-stone-300">Pigment</span></li>
                 <li className="flex justify-between hover:text-stone-900 cursor-pointer"><span>Desert Sand</span> <span className="text-[10px] uppercase text-stone-300">Pigment</span></li>

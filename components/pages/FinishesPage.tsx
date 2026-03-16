@@ -1,14 +1,21 @@
-import React, { useState } from 'react';
 
-const FinishesPage: React.FC = () => {
+import React, { useState } from 'react';
+import { Language } from '../../types';
+
+const FinishesPage: React.FC<{ lang: Language }> = ({ lang }) => {
   const [activeTab, setActiveTab] = useState<'textures' | 'gloss'>('textures');
+  const isFr = lang === 'fr';
 
   return (
     <div className="animate-fadeIn">
       <section className="pt-48 pb-20 bg-white">
         <div className="container mx-auto px-6 text-center">
-          <h1 className="text-6xl md:text-8xl font-display italic mb-8">Finishes</h1>
-          <p className="text-stone-400 text-[10px] tracking-[0.5em] uppercase">The final touch to your architecture</p>
+          <h1 className="text-6xl md:text-8xl font-display italic mb-8">
+            {isFr ? 'Finitions' : 'Finishes'}
+          </h1>
+          <p className="text-stone-400 text-[10px] tracking-[0.5em] uppercase font-bold">
+            {isFr ? 'La touche finale de votre architecture' : 'The final touch to your architecture'}
+          </p>
         </div>
       </section>
 
@@ -16,27 +23,27 @@ const FinishesPage: React.FC = () => {
         <div className="flex justify-center gap-12 mb-20">
           <button 
             onClick={() => setActiveTab('textures')}
-            className={`text-[11px] tracking-[0.3em] uppercase pb-4 border-b-2 transition-all ${activeTab === 'textures' ? 'border-stone-900 text-stone-900' : 'border-transparent text-stone-300'}`}
+            className={`text-[11px] tracking-[0.3em] uppercase pb-4 border-b-2 transition-all font-bold ${activeTab === 'textures' ? 'border-stone-900 text-stone-900' : 'border-transparent text-stone-300'}`}
           >
             Textures
           </button>
           <button 
             onClick={() => setActiveTab('gloss')}
-            className={`text-[11px] tracking-[0.3em] uppercase pb-4 border-b-2 transition-all ${activeTab === 'gloss' ? 'border-stone-900 text-stone-900' : 'border-transparent text-stone-300'}`}
+            className={`text-[11px] tracking-[0.3em] uppercase pb-4 border-b-2 transition-all font-bold ${activeTab === 'gloss' ? 'border-stone-900 text-stone-900' : 'border-transparent text-stone-300'}`}
           >
-            Gloss Levels
+            {isFr ? 'Niveaux de Brillance' : 'Gloss Levels'}
           </button>
         </div>
 
         {activeTab === 'textures' ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
             {[
-              { name: 'Ultra Fine', desc: 'A silk-like surface for minimal interior walls.', img: '/public/assets/images/textures/ultra-fine.jpg', fallback: 'https://images.unsplash.com/photo-1595428774223-ef0486e1c245?auto=format&fit=crop&q=80&w=600' },
-              { name: 'Standard Medium', desc: 'The most popular balance for residential flooring.', img: '/public/assets/images/textures/medium.jpg', fallback: 'https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?auto=format&fit=crop&q=80&w=600' },
-              { name: 'Grainy Base', desc: 'Raw, industrial aesthetic with visible mineral aggregates.', img: '/public/assets/images/textures/base.jpg', fallback: 'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&q=80&w=600' },
-              { name: 'Rock Texture', desc: 'Maximum grip for terraces and pool surrounds.', img: '/public/assets/images/textures/rock.jpg', fallback: 'https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&q=80&w=600' },
-              { name: 'Metallic Oxid', desc: 'Artistic finish with rust and metallic particles.', img: '/public/assets/images/textures/oxid.jpg', fallback: 'https://images.unsplash.com/photo-1621505671047-b2861a7a287a?auto=format&fit=crop&q=80&w=600' },
-              { name: 'Venetian Smooth', desc: 'Highly polished, marble-like microcement.', img: '/public/assets/images/textures/venetian.jpg', fallback: 'https://images.unsplash.com/photo-1597239450996-ea7c2c564412?auto=format&fit=crop&q=80&w=600' },
+              { name: 'Ultra Fine', desc: 'A silk-like surface for minimal interior walls.', img: '/images/textures/ultra-fine.jpg', fallback: 'https://images.unsplash.com/photo-1595428774223-ef0486e1c245?auto=format&fit=crop&q=80&w=600' },
+              { name: 'Standard Medium', desc: 'The most popular balance for residential flooring.', img: '/images/textures/medium.jpg', fallback: 'https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?auto=format&fit=crop&q=80&w=600' },
+              { name: 'Grainy Base', desc: 'Raw, industrial aesthetic with visible mineral aggregates.', img: '/images/textures/base.jpg', fallback: 'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&q=80&w=600' },
+              { name: 'Rock Texture', desc: 'Maximum grip for terraces and pool surrounds.', img: '/images/textures/rock.jpg', fallback: 'https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&q=80&w=600' },
+              { name: 'Metallic Oxid', desc: 'Artistic finish with rust and metallic particles.', img: '/images/textures/oxid.jpg', fallback: 'https://images.unsplash.com/photo-1621505671047-b2861a7a287a?auto=format&fit=crop&q=80&w=600' },
+              { name: 'Venetian Smooth', desc: 'Highly polished, marble-like microcement.', img: '/images/textures/venetian.jpg', fallback: 'https://images.unsplash.com/photo-1597239450996-ea7c2c564412?auto=format&fit=crop&q=80&w=600' },
             ].map((f, i) => (
               <div key={i} className="group cursor-pointer">
                 <div className="aspect-[4/5] overflow-hidden mb-6 bg-stone-100">

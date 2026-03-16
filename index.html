@@ -8,7 +8,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', sans-serif;
@@ -17,27 +17,38 @@
     .font-display {
       font-family: 'Playfair+Display', serif;
     }
+    .vertical-text {
+      writing-mode: vertical-rl;
+    }
     .mega-menu {
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .fade-in {
-      animation: fadeIn 0.8s ease-out forwards;
+    .animate-fadeIn {
+      animation: fadeIn 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    ::selection {
+      background: #1c1917;
+      color: #ffffff;
+    }
     ::-webkit-scrollbar {
-      width: 6px;
+      width: 5px;
     }
     ::-webkit-scrollbar-track {
-      background: #f1f1f1;
+      background: #f5f5f4;
     }
     ::-webkit-scrollbar-thumb {
-      background: #ccc;
+      background: #d6d3d1;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #aaa;
+      background: #a8a29e;
+    }
+    img {
+      display: block;
+      max-width: 100%;
     }
   </style>
 <script type="importmap">
@@ -51,7 +62,7 @@
 }
 </script>
 </head>
-<body class="bg-stone-50 text-stone-900 overflow-x-hidden">
+<body class="bg-stone-50 text-stone-900 overflow-x-hidden antialiased">
   <div id="root"></div>
 </body>
 </html>

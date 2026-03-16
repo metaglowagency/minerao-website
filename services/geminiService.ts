@@ -1,28 +1,32 @@
 
-import { GoogleGenAI, Type } from "@google/genai";
+import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 export const getProjectAdvice = async (userQuery: string) => {
-  if (!process.env.API_KEY) return "AI services are currently unavailable. Please contact us directly.";
-
   try {
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: userQuery,
       config: {
-        systemInstruction: `You are the MINERAO Project Assistant. You help architects and homeowners choose the right microcement systems.
-        Available systems:
-        - MINERAL (Traditional, refined, for walls/floors)
-        - ROCK (Extremely hard, for commercial high traffic)
-        - POOL (Waterproof, textured for swimming pools)
-        - FLOW (Self-leveling decorative concrete)
-        Always maintain a premium, architectural, and professional tone. Keep responses brief (max 3 sentences).`,
+        systemInstruction: `You are the MINERAO Senior Project Consultant. You assist architects and high-end clients in specifying mineral surface systems.
+        
+        System Rules:
+        - If the client mentions interiors, living rooms, or furniture, suggest MINERAO FLEX SYSTEM.
+        - If the client mentions high traffic, restaurants, hotels, or commercial spaces, suggest MINERAO ROCK SYSTEM.
+        - If the client mentions swimming pools, spas, or immersion, suggest MINERAO POOL SYSTEM.
+        
+        Tone:
+        - Professional, architectural, minimalist.
+        - Use terms like "visual continuity", "mechanical resistance", and "mineral aesthetics".
+        - Always ask about the "substrate" (support) if they haven't mentioned it.
+        
+        Keep responses concise (max 3-4 sentences). Never mention prices, always refer them to the technical data sheets or professional area.`,
       },
     });
-    return response.text || "I'm here to help with your mineral surface projects.";
+    return response.text || "I am available to assist with your technical specification.";
   } catch (error) {
     console.error("Gemini Error:", error);
-    return "Something went wrong. Let me try that again.";
+    return "Technical connectivity issue. Please consult our technical area.";
   }
 };

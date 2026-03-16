@@ -1,22 +1,26 @@
+
 import React, { useState } from 'react';
+import { Language } from '../types';
 
 interface Props {
   limit?: number;
+  lang: Language;
 }
 
 const FILTERS = ['All', 'Residential', 'Hospitality', 'Retail', 'Wellness'];
 
 const PROJECTS = [
-  { title: 'The Sand Villa', cat: 'Residential', img: '/public/assets/images/gallery/project-1.jpg', fallback: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800' },
-  { title: 'Azure Wellness Spa', cat: 'Wellness', img: '/public/assets/images/gallery/project-2.jpg', fallback: 'https://images.unsplash.com/photo-1544161515-4ae6ce6db874?auto=format&fit=crop&q=80&w=800' },
-  { title: 'Urban Loft 42', cat: 'Residential', img: '/public/assets/images/gallery/project-3.jpg', fallback: 'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&q=80&w=800' },
-  { title: 'Maison Noir Concept', cat: 'Retail', img: '/public/assets/images/gallery/project-4.jpg', fallback: 'https://images.unsplash.com/photo-1556740734-7f9a2b7a0f4c?auto=format&fit=crop&q=80&w=800' },
-  { title: 'Horizon Hotel', cat: 'Hospitality', img: '/public/assets/images/gallery/project-5.jpg', fallback: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800' },
-  { title: 'Stone Kitchen', cat: 'Residential', img: '/public/assets/images/gallery/project-6.jpg', fallback: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=800' },
+  { title: 'The Sand Villa', cat: 'Residential', img: 'images/gallery/project-1.jpg', fallback: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800' },
+  { title: 'Azure Wellness Spa', cat: 'Wellness', img: 'images/gallery/project-2.jpg', fallback: 'https://images.unsplash.com/photo-1544161515-4ae6ce6db874?auto=format&fit=crop&q=80&w=800' },
+  { title: 'Urban Loft 42', cat: 'Residential', img: 'images/gallery/project-3.jpg', fallback: 'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&q=80&w=800' },
+  { title: 'Maison Noir Concept', cat: 'Retail', img: 'images/gallery/project-4.jpg', fallback: 'https://images.unsplash.com/photo-1556740734-7f9a2b7a0f4c?auto=format&fit=crop&q=80&w=800' },
+  { title: 'Horizon Hotel', cat: 'Hospitality', img: 'images/gallery/project-5.jpg', fallback: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1600' },
+  { title: 'Stone Kitchen', cat: 'Residential', img: 'images/gallery/project-6.jpg', fallback: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=800' },
 ];
 
-const Inspiration: React.FC<Props> = ({ limit }) => {
+const Inspiration: React.FC<Props> = ({ limit, lang }) => {
   const [activeFilter, setActiveFilter] = useState('All');
+  const isFr = lang === 'fr';
 
   const allProjects = activeFilter === 'All' 
     ? PROJECTS 
@@ -29,8 +33,10 @@ const Inspiration: React.FC<Props> = ({ limit }) => {
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20">
           <div>
-            <h2 className="text-[10px] tracking-[0.5em] uppercase text-stone-400 mb-4">Inspiration</h2>
-            <h3 className="text-5xl font-display">Imagine your project.</h3>
+            <h2 className="text-[10px] tracking-[0.5em] uppercase text-stone-400 mb-4 font-bold">Inspiration</h2>
+            <h3 className="text-5xl font-display">
+              {isFr ? 'Imaginez votre projet.' : 'Imagine your project.'}
+            </h3>
           </div>
           
           <div className="flex flex-wrap gap-8">
@@ -69,8 +75,8 @@ const Inspiration: React.FC<Props> = ({ limit }) => {
 
         {!limit && (
           <div className="mt-24 text-center">
-            <button className="text-[11px] tracking-[0.3em] uppercase border border-stone-200 px-12 py-5 hover:border-stone-900 hover:bg-stone-900 hover:text-white transition-all">
-              Load More Projects
+            <button className="text-[11px] tracking-[0.3em] uppercase border border-stone-200 px-12 py-5 hover:border-stone-900 hover:bg-stone-900 hover:text-white transition-all font-bold">
+              {isFr ? 'Charger plus de projets' : 'Load More Projects'}
             </button>
           </div>
         )}

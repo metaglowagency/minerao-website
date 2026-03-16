@@ -1,11 +1,20 @@
 
 import React, { useState } from 'react';
 import { getProjectAdvice } from '../services/geminiService';
+// Added Language import
+import { Language } from '../types';
 
-const ChatAssistant: React.FC = () => {
+// Updated React.FC with lang prop
+const ChatAssistant: React.FC<{ lang: Language }> = ({ lang }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const isFr = lang === 'fr';
   const [messages, setMessages] = useState<{role: 'user' | 'bot', text: string}[]>([
-    { role: 'bot', text: 'Welcome to MINERAO. How can I assist with your architectural project today?' }
+    { 
+      role: 'bot', 
+      text: isFr 
+        ? 'Bienvenue chez MINERAO. Comment puis-je vous aider pour votre projet architectural aujourd\'hui ?' 
+        : 'Welcome to MINERAO. How can I assist with your architectural project today?' 
+    }
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -40,8 +49,12 @@ const ChatAssistant: React.FC = () => {
       {isOpen && (
         <div className="absolute bottom-20 right-0 w-80 md:w-96 bg-white shadow-2xl border border-stone-100 flex flex-col max-h-[500px] animate-fadeIn">
           <div className="p-6 border-b border-stone-50 bg-stone-50">
-            <h4 className="text-[10px] tracking-widest uppercase font-bold text-stone-900">Project Assistant</h4>
-            <p className="text-[9px] text-stone-400 uppercase mt-1">AI Guided Technical Support</p>
+            <h4 className="text-[10px] tracking-widest uppercase font-bold text-stone-900">
+              {isFr ? 'Assistant Projet' : 'Project Assistant'}
+            </h4>
+            <p className="text-[9px] text-stone-400 uppercase mt-1">
+              {isFr ? 'Support Technique Guidé par IA' : 'AI Guided Technical Support'}
+            </p>
           </div>
           
           <div className="flex-1 overflow-y-auto p-6 space-y-4 min-h-[300px]">
@@ -52,13 +65,13 @@ const ChatAssistant: React.FC = () => {
                 </div>
               </div>
             ))}
-            {loading && <div className="text-[10px] text-stone-400 italic">Thinking...</div>}
+            {loading && <div className="text-[10px] text-stone-400 italic">{isFr ? 'Réflexion...' : 'Thinking...'}</div>}
           </div>
 
           <div className="p-4 border-t border-stone-100 flex gap-2">
             <input 
               type="text" 
-              placeholder="Ask about pool systems..."
+              placeholder={isFr ? "Posez une question sur les systèmes..." : "Ask about pool systems..."}
               className="flex-1 bg-stone-50 border-none px-4 py-2 text-xs outline-none focus:ring-1 focus:ring-stone-200"
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -68,7 +81,7 @@ const ChatAssistant: React.FC = () => {
               onClick={handleSend}
               className="px-4 py-2 bg-stone-900 text-white text-xs uppercase tracking-widest"
             >
-              Send
+              {isFr ? 'Envoyer' : 'Send'}
             </button>
           </div>
         </div>
